@@ -10,15 +10,15 @@
     },
     {
       "path": ".github/workflows/tests.yml",
-      "bytes": 607,
-      "sha256": "ffb79b1ed57e00e776687dfc89122ba619804d18eb6992382c672ea973bd19ea",
-      "git_blob_sha1": "2d25076b2751f1206847fbff66f06570c8d670b1"
+      "bytes": 1170,
+      "sha256": "b9e2063ae77fcafe1803c91864d45b5203c86b2868f6d3aa16695b35c00d3cba",
+      "git_blob_sha1": "b9795b692e21971b3557e691996292fd09a7ebdc"
     },
     {
       "path": ".gitignore",
-      "bytes": 24,
-      "sha256": "a28a03dc4ed608bcce4325a7a29c13acdec8f438ef9a931e7dbdfbee1f42a86a",
-      "git_blob_sha1": "6797f5f5e24625783cb251b93279f1ac73ef46d0"
+      "bytes": 62,
+      "sha256": "e6a8e4bb9e66cfdb5e12fa5c6067dad9b1f48d3a65a514d088d9167ade077fcd",
+      "git_blob_sha1": "a5c73798250cc594de708b38e62315c241b4cde1"
     },
     {
       "path": ".nojekyll",
@@ -34,9 +34,9 @@
     },
     {
       "path": "README.md",
-      "bytes": 10842,
-      "sha256": "cc8083a09239c16a00d48b3ee115498e535d44134538b729f84a2a1d25ddacea",
-      "git_blob_sha1": "3e57e1ec40f384d03e359120935f51d8d34b4311"
+      "bytes": 11394,
+      "sha256": "824a4f52405723147c5de5576c4bac73bc9f1ea8d23e1b9ac96305ce1eca95d7",
+      "git_blob_sha1": "f9537aa45b6b282102cf3cb18279781aa3ec3849"
     },
     {
       "path": "docs/browser-test-results.txt",
@@ -165,6 +165,12 @@
       "git_blob_sha1": "610bf3205790792a360071bda8e968f223a84811"
     },
     {
+      "path": "tests/test_browser_playwright.cjs",
+      "bytes": 4642,
+      "sha256": "b2ed72300793176d57c21dd0eb677bdade5128b95c602343ba077680680c2a16",
+      "git_blob_sha1": "6c489038601f931dc2b5c2bfcdb7b04737e80f46"
+    },
+    {
       "path": "tests/test_cli.py",
       "bytes": 1980,
       "sha256": "3f89449d3d65fe3e4843f9b47638606871d2ce953b7df4085e2f7c0648cd4cb1",
@@ -201,5 +207,5 @@
       "git_blob_sha1": "faafc649d89d60c2f92173433a8e7714f0e58f82"
     }
   ],
-  "verification": "47 Python tests, 25 browser engine/UI-shim checks; actual full fixture JSON parity; 48-second actual silent terminal replay"
+  "verification": "47 Python tests, 25 browser engine/UI-shim checks; exact Python/JS fixture parity; deployed desktop Chrome sample/filter/download; actual Playwright desktop/mobile-emulation job added; pending latest hosted run; 48s actual CLI replay"
 }
