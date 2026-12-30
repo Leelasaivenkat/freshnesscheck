@@ -1,0 +1,52 @@
+test_example_e2e (test_cli.CLITests.test_example_e2e) ... ok
+test_explicit_replace (test_cli.CLITests.test_explicit_replace) ... ok
+test_invalid_config (test_cli.CLITests.test_invalid_config) ... ok
+test_no_overwrite_default (test_cli.CLITests.test_no_overwrite_default) ... ok
+test_refuse_input_overwrite (test_cli.CLITests.test_refuse_input_overwrite) ... ok
+test_as_of_naive_rejected (test_core.CoreTests.test_as_of_naive_rejected) ... ok
+test_audit_provenance (test_core.CoreTests.test_audit_provenance) ... ok
+test_bad_column_count (test_core.CoreTests.test_bad_column_count) ... ok
+test_bad_header (test_core.CoreTests.test_bad_header) ... ok
+test_determinism (test_core.CoreTests.test_determinism) ... ok
+test_disagreement (test_core.CoreTests.test_disagreement) ... ok
+test_dst_offsets_are_explicit (test_core.CoreTests.test_dst_offsets_are_explicit) ... ok
+test_duplicate_config_key (test_core.CoreTests.test_duplicate_config_key) ... ok
+test_duplicate_different_retrieval_single_vote (test_core.CoreTests.test_duplicate_different_retrieval_single_vote) ... ok
+test_duplicate_file_rejected (test_core.CoreTests.test_duplicate_file_rejected) ... ok
+test_exact_age_boundary (test_core.CoreTests.test_exact_age_boundary) ... ok
+test_exact_duplicates_single_vote (test_core.CoreTests.test_exact_duplicates_single_vote) ... ok
+test_exact_tolerance (test_core.CoreTests.test_exact_tolerance) ... ok
+test_future_observation (test_core.CoreTests.test_future_observation) ... ok
+test_future_retrieval (test_core.CoreTests.test_future_retrieval) ... ok
+test_html_escape (test_core.CoreTests.test_html_escape) ... ok
+test_insufficient (test_core.CoreTests.test_insufficient) ... ok
+test_invalid_config_min_sources (test_core.CoreTests.test_invalid_config_min_sources) ... ok
+test_invalid_config_threshold (test_core.CoreTests.test_invalid_config_threshold) ... ok
+test_invalid_new_record_taints_source (test_core.CoreTests.test_invalid_new_record_taints_source) ... ok
+test_invalid_timestamp (test_core.CoreTests.test_invalid_timestamp) ... ok
+test_invalid_utf8_input (test_core.CoreTests.test_invalid_utf8_input) ... ok
+test_just_past_age_boundary (test_core.CoreTests.test_just_past_age_boundary) ... ok
+test_large_precise_decimals (test_core.CoreTests.test_large_precise_decimals) ... ok
+test_latest_wins (test_core.CoreTests.test_latest_wins) ... ok
+test_malformed_quote_input (test_core.CoreTests.test_malformed_quote_input) ... ok
+test_missing_all_outputs_expected_fact (test_core.CoreTests.test_missing_all_outputs_expected_fact) ... ok
+test_negative_tolerance (test_core.CoreTests.test_negative_tolerance) ... ok
+test_no_fallback_to_older_source_conflict (test_core.CoreTests.test_no_fallback_to_older_source_conflict) ... ok
+test_nonfinite_values (test_core.CoreTests.test_nonfinite_values) ... ok
+test_nonstring_tolerance_rejected (test_core.CoreTests.test_nonstring_tolerance_rejected) ... ok
+test_retrieval_before_observation (test_core.CoreTests.test_retrieval_before_observation) ... ok
+test_retrieval_does_not_refresh_old_data (test_core.CoreTests.test_retrieval_does_not_refresh_old_data) ... ok
+test_same_timestamp_conflicting_source (test_core.CoreTests.test_same_timestamp_conflicting_source) ... ok
+test_staleness_source_specific (test_core.CoreTests.test_staleness_source_specific) ... ok
+test_three_fresh_strong (test_core.CoreTests.test_three_fresh_strong) ... ok
+test_timestamp_naive_quarantined (test_core.CoreTests.test_timestamp_naive_quarantined) ... ok
+test_timezone_normalization (test_core.CoreTests.test_timezone_normalization) ... ok
+test_two_agree (test_core.CoreTests.test_two_agree) ... ok
+test_unit_mismatch (test_core.CoreTests.test_unit_mismatch) ... ok
+test_unknown_source_and_fact (test_core.CoreTests.test_unknown_source_and_fact) ... ok
+test_unrepresentable_utc_timestamp (test_core.CoreTests.test_unrepresentable_utc_timestamp) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 12.409s
+
+OK

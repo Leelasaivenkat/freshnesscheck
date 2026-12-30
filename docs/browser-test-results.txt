@@ -1,0 +1,26 @@
+PASS SHA256 standard vector
+PASS SHA256 binary matches Node
+PASS FULL Python and JS fixture report exact equality
+PASS inclusive absolute tolerance
+PASS fresh disagreement has null median
+PASS source-specific freshness
+PASS exact age boundary
+PASS stale despite recent receipt
+PASS timezone equivalent
+PASS explicit DST offsets
+PASS naive timestamps fail
+PASS invalid dates fail
+PASS unrepresentable timezone date fails
+PASS future retrieval held
+PASS invalid latest source taint
+PASS duplicate source rows one vote
+PASS source conflict no stale fallback
+PASS incompatible unit held
+PASS unknown source invalid
+PASS duplicate file bytes rejected
+PASS duplicate JSON keys rejected
+PASS malformed CSV rejected
+PASS quoted CSV physical line numbers
+PASS precise large decimal
+PASS standalone DOM flow: sample, check, filter, JSON/HTML downloads, stale-result invalidation, bad time, local CSV/config import, responsive CSS, no external dependencies
+25 browser engine/UI-shim checks passed

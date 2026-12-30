@@ -1,0 +1,10 @@
+FreshnessCheck | as of 2026-12-30T12:00:00Z | HELD
+PLAN-A       monthly_price   ACCEPTED       fresh=3  median=18.01 USD/month
+PLAN-B       monthly_price   DISAGREEMENT   fresh=2  median=— USD/month
+PLAN-C       delivery_days   INSUFFICIENT   fresh=1  median=— days
+PLAN-D       monthly_price   INSUFFICIENT   fresh=1  median=— USD/month
+PLAN-E       monthly_price   ACCEPTED       fresh=2  median=25.00 USD/month
+PLAN-F       delivery_days   INSUFFICIENT   fresh=0  median=— days
+Accepted 2 | Disagreement 1 | Insufficient 3 | Audit rows 15
+Report: docs/demo-report.json | HTML: docs/demo-report.html
+Exit code: 2

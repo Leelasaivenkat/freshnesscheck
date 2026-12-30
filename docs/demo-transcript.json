@@ -1,0 +1,222 @@
+[
+  {
+    "title": "01 / CHECK",
+    "command": "python -m freshnesscheck --config examples/config.json --input examples/storefront.csv --input examples/catalogue.csv --input examples/partner.csv --as-of 2026-12-30T12:00:00Z --output out/review.json --html out/review.html --replace",
+    "actual_elapsed": 0.5402077449999751,
+    "exit": 2,
+    "stdout": [
+      [
+        0.5136712519999946,
+        "FreshnessCheck | as of 2026-12-30T12:00:00Z | HELD"
+      ],
+      [
+        0.5136789969999995,
+        "PLAN-A       monthly_price   ACCEPTED       fresh=3  median=18.01 USD/month"
+      ],
+      [
+        0.513681030999976,
+        "PLAN-B       monthly_price   DISAGREEMENT   fresh=2  median=\u2014 USD/month"
+      ],
+      [
+        0.5136819429999946,
+        "PLAN-C       delivery_days   INSUFFICIENT   fresh=1  median=\u2014 days"
+      ],
+      [
+        0.5136826539999788,
+        "PLAN-D       monthly_price   INSUFFICIENT   fresh=1  median=\u2014 USD/month"
+      ],
+      [
+        0.5136837759999935,
+        "PLAN-E       monthly_price   ACCEPTED       fresh=2  median=25.00 USD/month"
+      ],
+      [
+        0.5136843569999883,
+        "PLAN-F       delivery_days   INSUFFICIENT   fresh=0  median=\u2014 days"
+      ],
+      [
+        0.5136856699999726,
+        "Accepted 2 | Disagreement 1 | Insufficient 3 | Audit rows 15"
+      ],
+      [
+        0.5136861400000043,
+        "Report: out/review.json | HTML: out/review.html"
+      ]
+    ]
+  },
+  {
+    "title": "02 / FRESHNESS",
+    "command": "python docs/inspect_demo.py out/review.json policy",
+    "actual_elapsed": 0.30504940200000874,
+    "exit": 0,
+    "stdout": [
+      [
+        0.2754218089999654,
+        "storefront max observation age: 30 minutes"
+      ],
+      [
+        0.27542490499996575,
+        "catalogue max observation age: 60 minutes"
+      ],
+      [
+        0.2754256860000055,
+        "partner max observation age: 120 minutes"
+      ],
+      [
+        0.2754273689999991,
+        "As-of: 2026-12-30T12:00:00Z"
+      ],
+      [
+        0.2754281509999714,
+        "Provenance: 3 hashed source files"
+      ]
+    ]
+  },
+  {
+    "title": "03 / EXCEPTIONS",
+    "command": "python docs/inspect_demo.py out/review.json decisions",
+    "actual_elapsed": 0.1702662220000093,
+    "exit": 0,
+    "stdout": [
+      [
+        0.1534436649999975,
+        "PLAN-A accepted median= 18.01 spread= 0.02"
+      ],
+      [
+        0.15344837399999278,
+        "   storefront 18.00 age=600s / limit=1800s"
+      ],
+      [
+        0.15344898500001136,
+        "   catalogue 18.02 age=720s / limit=3600s"
+      ],
+      [
+        0.15346362200000385,
+        "   partner 18.01 age=900s / limit=7200s"
+      ],
+      [
+        0.15346506500003443,
+        "PLAN-B disagreement median= None spread= 5.50"
+      ],
+      [
+        0.15346565600003714,
+        "   storefront 34.00 age=600s / limit=1800s"
+      ],
+      [
+        0.1534661270000015,
+        "   catalogue 39.50 age=660s / limit=3600s"
+      ],
+      [
+        0.15346671800000422,
+        "  withheld: partner no observation"
+      ],
+      [
+        0.15346705799998972,
+        "PLAN-C insufficient median= None spread= 0"
+      ],
+      [
+        0.15346757000003208,
+        "   storefront 2 age=720s / limit=1800s"
+      ],
+      [
+        0.15346793000003345,
+        "  withheld: catalogue stale observation"
+      ],
+      [
+        0.15346826100000044,
+        "  withheld: partner no observation"
+      ],
+      [
+        0.15346859200002427,
+        "PLAN-D insufficient median= None spread= 0.00"
+      ],
+      [
+        0.15346900200000846,
+        "   catalogue 14.00 age=960s / limit=3600s"
+      ],
+      [
+        0.1534693330000323,
+        "  withheld: storefront conflicting latest observations"
+      ],
+      [
+        0.15346982400001252,
+        "  withheld: partner stale observation"
+      ]
+    ]
+  },
+  {
+    "title": "04 / EVIDENCE",
+    "command": "python docs/inspect_demo.py out/review.json audit",
+    "actual_elapsed": 0.2157477729999755,
+    "exit": 0,
+    "stdout": [
+      [
+        0.20562731199999007,
+        "duplicate 1"
+      ],
+      [
+        0.2056307679999918,
+        "held_disagreement 2"
+      ],
+      [
+        0.20563146999995752,
+        "held_insufficient 2"
+      ],
+      [
+        0.20563248099995235,
+        "source_conflict 2"
+      ],
+      [
+        0.20563290199999074,
+        "stale 2"
+      ],
+      [
+        0.20563380399994458,
+        "superseded 1"
+      ],
+      [
+        0.2056345049999777,
+        "used 5"
+      ],
+      [
+        0.2056353769999646,
+        "Example: catalogue.csv:4 stale"
+      ],
+      [
+        0.2056364789999634,
+        "Observed: 2026-12-30T09:30:00Z retrieved: 2026-12-30T11:58:00Z"
+      ],
+      [
+        0.20563709999998991,
+        "Source SHA256: 7be97677de1764c35efa47c67245afe0fb506b2bc55893260de35c867f306668"
+      ],
+      [
+        0.2056374609999807,
+        "Record ID: 4842f0d0199e378dd838acaad0414a041d2055be11e6abe4c54d2bbcb2cd5356"
+      ]
+    ]
+  },
+  {
+    "title": "05 / TESTS",
+    "command": "python -m unittest discover -s tests -q",
+    "actual_elapsed": 1.5333043350000253,
+    "exit": 0,
+    "stdout": [
+      [
+        1.5006086669999945,
+        "----------------------------------------------------------------------"
+      ],
+      [
+        1.5006117530000438,
+        "Ran 43 tests in 1.313s"
+      ],
+      [
+        1.500612674000024,
+        ""
+      ],
+      [
+        1.500614077000023,
+        "OK"
+      ]
+    ]
+  }
+]

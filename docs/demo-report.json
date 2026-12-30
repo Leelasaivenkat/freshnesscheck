@@ -1,0 +1,662 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-12-30T12:00:00Z",
+  "config_sha256": "6ea143e45ed4d3f46506689e1ff14a65ed2afb04166cf939b3a2989045832385",
+  "inputs": [
+    {
+      "file": "storefront.csv",
+      "sha256": "ae1cd31ca95855753d2f3ed80e5ae8e0384c44ce2c98b4ec6eeb5fb5d2abe1e9",
+      "records": 7
+    },
+    {
+      "file": "catalogue.csv",
+      "sha256": "7be97677de1764c35efa47c67245afe0fb506b2bc55893260de35c867f306668",
+      "records": 6
+    },
+    {
+      "file": "partner.csv",
+      "sha256": "1027e0a38f0aecdff601db31257c5778fea7095d3e71e7f16bf85abd1030df26",
+      "records": 2
+    }
+  ],
+  "sources": {
+    "storefront": {
+      "label": "Fictional storefront feed",
+      "max_age_minutes": 30
+    },
+    "catalogue": {
+      "label": "Fictional catalogue export",
+      "max_age_minutes": 60
+    },
+    "partner": {
+      "label": "Fictional partner snapshot",
+      "max_age_minutes": 120
+    }
+  },
+  "overall": "held",
+  "summary": {
+    "accepted": 2,
+    "disagreement": 1,
+    "insufficient": 3,
+    "input_rows": 15,
+    "row_status_counts": {
+      "duplicate": 1,
+      "held_disagreement": 2,
+      "held_insufficient": 2,
+      "source_conflict": 2,
+      "stale": 2,
+      "superseded": 1,
+      "used": 5
+    }
+  },
+  "facts": [
+    {
+      "entity": "PLAN-A",
+      "metric": "monthly_price",
+      "unit": "USD/month",
+      "status": "accepted",
+      "reason": "fresh comparable observations agree within tolerance",
+      "consensus_median": "18.01",
+      "agreement_confidence": "strong",
+      "min_sources": 2,
+      "fresh_source_count": 3,
+      "tolerance": "0.05",
+      "spread": "0.02",
+      "observations": [
+        {
+          "source_id": "storefront",
+          "label": "Fictional storefront feed",
+          "value": "18.00",
+          "record_id": "100f856d8a96dec9426f8df1d8fd7707beff9d55f17b3a7c081477e0ce1ad8c6",
+          "observed_at": "2026-12-30T11:50:00Z",
+          "retrieved_at": "2026-12-30T11:51:00Z",
+          "age_seconds": 600.0,
+          "max_age_seconds": 1800
+        },
+        {
+          "source_id": "catalogue",
+          "label": "Fictional catalogue export",
+          "value": "18.02",
+          "record_id": "7c99e209822adaf96b3f3ac725fcfc6087b5400a4d49911b28fbdcbe70463f15",
+          "observed_at": "2026-12-30T11:48:00Z",
+          "retrieved_at": "2026-12-30T11:49:00Z",
+          "age_seconds": 720.0,
+          "max_age_seconds": 3600
+        },
+        {
+          "source_id": "partner",
+          "label": "Fictional partner snapshot",
+          "value": "18.01",
+          "record_id": "d23bf2e317f3bb1ee4e0e1403952f137d8adbcb281b13f6518c515552694eb95",
+          "observed_at": "2026-12-30T11:45:00Z",
+          "retrieved_at": "2026-12-30T11:50:00Z",
+          "age_seconds": 900.0,
+          "max_age_seconds": 7200
+        }
+      ],
+      "excluded_sources": []
+    },
+    {
+      "entity": "PLAN-B",
+      "metric": "monthly_price",
+      "unit": "USD/month",
+      "status": "disagreement",
+      "reason": "fresh comparable source spread exceeds configured tolerance",
+      "consensus_median": null,
+      "agreement_confidence": "held",
+      "min_sources": 2,
+      "fresh_source_count": 2,
+      "tolerance": "0.05",
+      "spread": "5.50",
+      "observations": [
+        {
+          "source_id": "storefront",
+          "label": "Fictional storefront feed",
+          "value": "34.00",
+          "record_id": "66589a293dafd8f3e3a8f5e31be4e8cb9e203be5f3cbeecb5f15f511be2635e8",
+          "observed_at": "2026-12-30T11:50:00Z",
+          "retrieved_at": "2026-12-30T11:51:00Z",
+          "age_seconds": 600.0,
+          "max_age_seconds": 1800
+        },
+        {
+          "source_id": "catalogue",
+          "label": "Fictional catalogue export",
+          "value": "39.50",
+          "record_id": "ac645fe6e0b35ba3447aeef1ac1ba438c3109866e02ca05567e300f13fd826f2",
+          "observed_at": "2026-12-30T11:49:00Z",
+          "retrieved_at": "2026-12-30T11:50:00Z",
+          "age_seconds": 660.0,
+          "max_age_seconds": 3600
+        }
+      ],
+      "excluded_sources": [
+        {
+          "source_id": "partner",
+          "reason": "no observation"
+        }
+      ]
+    },
+    {
+      "entity": "PLAN-C",
+      "metric": "delivery_days",
+      "unit": "days",
+      "status": "insufficient",
+      "reason": "not enough distinct fresh comparable source IDs",
+      "consensus_median": null,
+      "agreement_confidence": "held",
+      "min_sources": 2,
+      "fresh_source_count": 1,
+      "tolerance": "0",
+      "spread": "0",
+      "observations": [
+        {
+          "source_id": "storefront",
+          "label": "Fictional storefront feed",
+          "value": "2",
+          "record_id": "9c6a25a963cb160503caae6ea62b727767a005eded32fc937e887129ab25c52c",
+          "observed_at": "2026-12-30T11:48:00Z",
+          "retrieved_at": "2026-12-30T11:51:00Z",
+          "age_seconds": 720.0,
+          "max_age_seconds": 1800
+        }
+      ],
+      "excluded_sources": [
+        {
+          "source_id": "catalogue",
+          "reason": "stale observation",
+          "age_seconds": 9000.0,
+          "max_age_seconds": 3600
+        },
+        {
+          "source_id": "partner",
+          "reason": "no observation"
+        }
+      ]
+    },
+    {
+      "entity": "PLAN-D",
+      "metric": "monthly_price",
+      "unit": "USD/month",
+      "status": "insufficient",
+      "reason": "not enough distinct fresh comparable source IDs",
+      "consensus_median": null,
+      "agreement_confidence": "held",
+      "min_sources": 2,
+      "fresh_source_count": 1,
+      "tolerance": "0.05",
+      "spread": "0.00",
+      "observations": [
+        {
+          "source_id": "catalogue",
+          "label": "Fictional catalogue export",
+          "value": "14.00",
+          "record_id": "1974a8aa784ef461fe62972c8cfeaeab03641ce1bac21245bb8ce743ad18d413",
+          "observed_at": "2026-12-30T11:44:00Z",
+          "retrieved_at": "2026-12-30T11:48:00Z",
+          "age_seconds": 960.0,
+          "max_age_seconds": 3600
+        }
+      ],
+      "excluded_sources": [
+        {
+          "source_id": "storefront",
+          "reason": "conflicting latest observations"
+        },
+        {
+          "source_id": "partner",
+          "reason": "stale observation",
+          "age_seconds": 10800.0,
+          "max_age_seconds": 7200
+        }
+      ]
+    },
+    {
+      "entity": "PLAN-E",
+      "metric": "monthly_price",
+      "unit": "USD/month",
+      "status": "accepted",
+      "reason": "fresh comparable observations agree within tolerance",
+      "consensus_median": "25.00",
+      "agreement_confidence": "qualified",
+      "min_sources": 2,
+      "fresh_source_count": 2,
+      "tolerance": "0.05",
+      "spread": "0.00",
+      "observations": [
+        {
+          "source_id": "storefront",
+          "label": "Fictional storefront feed",
+          "value": "25.00",
+          "record_id": "ae3b8a7299bc44cb8ba4b034f3b0a047d6d9b7fc615755daee794c3bce1e336e",
+          "observed_at": "2026-12-30T11:50:00Z",
+          "retrieved_at": "2026-12-30T11:51:00Z",
+          "age_seconds": 600.0,
+          "max_age_seconds": 1800
+        },
+        {
+          "source_id": "catalogue",
+          "label": "Fictional catalogue export",
+          "value": "25.00",
+          "record_id": "ba1a8d1b0a2cce2dc7dbbfeace4f53ad332ffe51a74fff432e6b217fc622ee19",
+          "observed_at": "2026-12-30T11:49:00Z",
+          "retrieved_at": "2026-12-30T11:51:00Z",
+          "age_seconds": 660.0,
+          "max_age_seconds": 3600
+        }
+      ],
+      "excluded_sources": [
+        {
+          "source_id": "partner",
+          "reason": "no observation"
+        }
+      ]
+    },
+    {
+      "entity": "PLAN-F",
+      "metric": "delivery_days",
+      "unit": "days",
+      "status": "insufficient",
+      "reason": "not enough distinct fresh comparable source IDs",
+      "consensus_median": null,
+      "agreement_confidence": "held",
+      "min_sources": 2,
+      "fresh_source_count": 0,
+      "tolerance": "0",
+      "spread": null,
+      "observations": [],
+      "excluded_sources": [
+        {
+          "source_id": "storefront",
+          "reason": "no observation"
+        },
+        {
+          "source_id": "catalogue",
+          "reason": "no observation"
+        },
+        {
+          "source_id": "partner",
+          "reason": "no observation"
+        }
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "source_file": "storefront.csv",
+      "file_sha256": "ae1cd31ca95855753d2f3ed80e5ae8e0384c44ce2c98b4ec6eeb5fb5d2abe1e9",
+      "line": 2,
+      "record_id": "100f856d8a96dec9426f8df1d8fd7707beff9d55f17b3a7c081477e0ce1ad8c6",
+      "raw": {
+        "source_id": "storefront",
+        "entity": "PLAN-A",
+        "metric": "monthly_price",
+        "value": "18.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:50:00Z",
+        "retrieved_at": "2026-12-30T11:51:00Z"
+      },
+      "status": "used",
+      "reason": "fresh comparable observations agree within tolerance",
+      "normalized": {
+        "value": "18.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:50:00Z",
+        "retrieved_at": "2026-12-30T11:51:00Z",
+        "age_seconds": 600.0,
+        "max_age_seconds": 1800
+      }
+    },
+    {
+      "source_file": "storefront.csv",
+      "file_sha256": "ae1cd31ca95855753d2f3ed80e5ae8e0384c44ce2c98b4ec6eeb5fb5d2abe1e9",
+      "line": 3,
+      "record_id": "d46e37155d6707780f5ae7cee7b74d45fde5d4dd639950dd308727684cb5c87f",
+      "raw": {
+        "source_id": "storefront",
+        "entity": "PLAN-A",
+        "metric": "monthly_price",
+        "value": "17.99",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T10:00:00Z",
+        "retrieved_at": "2026-12-30T10:01:00Z"
+      },
+      "status": "superseded",
+      "reason": "newer observation exists for same source and fact",
+      "normalized": {
+        "value": "17.99",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T10:00:00Z",
+        "retrieved_at": "2026-12-30T10:01:00Z",
+        "age_seconds": 7200.0,
+        "max_age_seconds": 1800
+      }
+    },
+    {
+      "source_file": "storefront.csv",
+      "file_sha256": "ae1cd31ca95855753d2f3ed80e5ae8e0384c44ce2c98b4ec6eeb5fb5d2abe1e9",
+      "line": 4,
+      "record_id": "66589a293dafd8f3e3a8f5e31be4e8cb9e203be5f3cbeecb5f15f511be2635e8",
+      "raw": {
+        "source_id": "storefront",
+        "entity": "PLAN-B",
+        "metric": "monthly_price",
+        "value": "34.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:50:00Z",
+        "retrieved_at": "2026-12-30T11:51:00Z"
+      },
+      "status": "held_disagreement",
+      "reason": "fresh comparable source spread exceeds configured tolerance",
+      "normalized": {
+        "value": "34.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:50:00Z",
+        "retrieved_at": "2026-12-30T11:51:00Z",
+        "age_seconds": 600.0,
+        "max_age_seconds": 1800
+      }
+    },
+    {
+      "source_file": "storefront.csv",
+      "file_sha256": "ae1cd31ca95855753d2f3ed80e5ae8e0384c44ce2c98b4ec6eeb5fb5d2abe1e9",
+      "line": 5,
+      "record_id": "9c6a25a963cb160503caae6ea62b727767a005eded32fc937e887129ab25c52c",
+      "raw": {
+        "source_id": "storefront",
+        "entity": "PLAN-C",
+        "metric": "delivery_days",
+        "value": "2",
+        "unit": "days",
+        "observed_at": "2026-12-30T11:48:00Z",
+        "retrieved_at": "2026-12-30T11:51:00Z"
+      },
+      "status": "held_insufficient",
+      "reason": "not enough distinct fresh comparable source IDs",
+      "normalized": {
+        "value": "2",
+        "unit": "days",
+        "observed_at": "2026-12-30T11:48:00Z",
+        "retrieved_at": "2026-12-30T11:51:00Z",
+        "age_seconds": 720.0,
+        "max_age_seconds": 1800
+      }
+    },
+    {
+      "source_file": "storefront.csv",
+      "file_sha256": "ae1cd31ca95855753d2f3ed80e5ae8e0384c44ce2c98b4ec6eeb5fb5d2abe1e9",
+      "line": 6,
+      "record_id": "7610d1ab6097a5443eb3f88c3931b9b0220b442dd577addb23daf0a1aab0fed7",
+      "raw": {
+        "source_id": "storefront",
+        "entity": "PLAN-D",
+        "metric": "monthly_price",
+        "value": "12.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:45:00Z",
+        "retrieved_at": "2026-12-30T11:46:00Z"
+      },
+      "status": "source_conflict",
+      "reason": "same source and latest timestamp disagree",
+      "normalized": {
+        "value": "12.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:45:00Z",
+        "retrieved_at": "2026-12-30T11:46:00Z",
+        "age_seconds": 900.0,
+        "max_age_seconds": 1800
+      }
+    },
+    {
+      "source_file": "storefront.csv",
+      "file_sha256": "ae1cd31ca95855753d2f3ed80e5ae8e0384c44ce2c98b4ec6eeb5fb5d2abe1e9",
+      "line": 7,
+      "record_id": "405f7f5a9f3caf2fa5c03fe1e0f80cd0d01d5c10b09b0cd886925c10caaaa9bb",
+      "raw": {
+        "source_id": "storefront",
+        "entity": "PLAN-D",
+        "metric": "monthly_price",
+        "value": "13.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:45:00Z",
+        "retrieved_at": "2026-12-30T11:46:00Z"
+      },
+      "status": "source_conflict",
+      "reason": "same source and latest timestamp disagree",
+      "normalized": {
+        "value": "13.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:45:00Z",
+        "retrieved_at": "2026-12-30T11:46:00Z",
+        "age_seconds": 900.0,
+        "max_age_seconds": 1800
+      }
+    },
+    {
+      "source_file": "storefront.csv",
+      "file_sha256": "ae1cd31ca95855753d2f3ed80e5ae8e0384c44ce2c98b4ec6eeb5fb5d2abe1e9",
+      "line": 8,
+      "record_id": "ae3b8a7299bc44cb8ba4b034f3b0a047d6d9b7fc615755daee794c3bce1e336e",
+      "raw": {
+        "source_id": "storefront",
+        "entity": "PLAN-E",
+        "metric": "monthly_price",
+        "value": "25.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T17:20:00+05:30",
+        "retrieved_at": "2026-12-30T17:21:00+05:30"
+      },
+      "status": "used",
+      "reason": "fresh comparable observations agree within tolerance",
+      "normalized": {
+        "value": "25.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:50:00Z",
+        "retrieved_at": "2026-12-30T11:51:00Z",
+        "age_seconds": 600.0,
+        "max_age_seconds": 1800
+      }
+    },
+    {
+      "source_file": "catalogue.csv",
+      "file_sha256": "7be97677de1764c35efa47c67245afe0fb506b2bc55893260de35c867f306668",
+      "line": 2,
+      "record_id": "7c99e209822adaf96b3f3ac725fcfc6087b5400a4d49911b28fbdcbe70463f15",
+      "raw": {
+        "source_id": "catalogue",
+        "entity": "PLAN-A",
+        "metric": "monthly_price",
+        "value": "18.02",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:48:00Z",
+        "retrieved_at": "2026-12-30T11:49:00Z"
+      },
+      "status": "used",
+      "reason": "fresh comparable observations agree within tolerance",
+      "normalized": {
+        "value": "18.02",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:48:00Z",
+        "retrieved_at": "2026-12-30T11:49:00Z",
+        "age_seconds": 720.0,
+        "max_age_seconds": 3600
+      }
+    },
+    {
+      "source_file": "catalogue.csv",
+      "file_sha256": "7be97677de1764c35efa47c67245afe0fb506b2bc55893260de35c867f306668",
+      "line": 3,
+      "record_id": "ac645fe6e0b35ba3447aeef1ac1ba438c3109866e02ca05567e300f13fd826f2",
+      "raw": {
+        "source_id": "catalogue",
+        "entity": "PLAN-B",
+        "metric": "monthly_price",
+        "value": "39.50",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:49:00Z",
+        "retrieved_at": "2026-12-30T11:50:00Z"
+      },
+      "status": "held_disagreement",
+      "reason": "fresh comparable source spread exceeds configured tolerance",
+      "normalized": {
+        "value": "39.50",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:49:00Z",
+        "retrieved_at": "2026-12-30T11:50:00Z",
+        "age_seconds": 660.0,
+        "max_age_seconds": 3600
+      }
+    },
+    {
+      "source_file": "catalogue.csv",
+      "file_sha256": "7be97677de1764c35efa47c67245afe0fb506b2bc55893260de35c867f306668",
+      "line": 4,
+      "record_id": "4842f0d0199e378dd838acaad0414a041d2055be11e6abe4c54d2bbcb2cd5356",
+      "raw": {
+        "source_id": "catalogue",
+        "entity": "PLAN-C",
+        "metric": "delivery_days",
+        "value": "3",
+        "unit": "days",
+        "observed_at": "2026-12-30T09:30:00Z",
+        "retrieved_at": "2026-12-30T11:58:00Z"
+      },
+      "status": "stale",
+      "reason": "observation older than source threshold",
+      "normalized": {
+        "value": "3",
+        "unit": "days",
+        "observed_at": "2026-12-30T09:30:00Z",
+        "retrieved_at": "2026-12-30T11:58:00Z",
+        "age_seconds": 9000.0,
+        "max_age_seconds": 3600
+      }
+    },
+    {
+      "source_file": "catalogue.csv",
+      "file_sha256": "7be97677de1764c35efa47c67245afe0fb506b2bc55893260de35c867f306668",
+      "line": 5,
+      "record_id": "1974a8aa784ef461fe62972c8cfeaeab03641ce1bac21245bb8ce743ad18d413",
+      "raw": {
+        "source_id": "catalogue",
+        "entity": "PLAN-D",
+        "metric": "monthly_price",
+        "value": "14.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:44:00Z",
+        "retrieved_at": "2026-12-30T11:48:00Z"
+      },
+      "status": "held_insufficient",
+      "reason": "not enough distinct fresh comparable source IDs",
+      "normalized": {
+        "value": "14.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:44:00Z",
+        "retrieved_at": "2026-12-30T11:48:00Z",
+        "age_seconds": 960.0,
+        "max_age_seconds": 3600
+      }
+    },
+    {
+      "source_file": "catalogue.csv",
+      "file_sha256": "7be97677de1764c35efa47c67245afe0fb506b2bc55893260de35c867f306668",
+      "line": 6,
+      "record_id": "ba1a8d1b0a2cce2dc7dbbfeace4f53ad332ffe51a74fff432e6b217fc622ee19",
+      "raw": {
+        "source_id": "catalogue",
+        "entity": "PLAN-E",
+        "metric": "monthly_price",
+        "value": "25.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:49:00Z",
+        "retrieved_at": "2026-12-30T11:51:00Z"
+      },
+      "status": "used",
+      "reason": "fresh comparable observations agree within tolerance",
+      "normalized": {
+        "value": "25.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:49:00Z",
+        "retrieved_at": "2026-12-30T11:51:00Z",
+        "age_seconds": 660.0,
+        "max_age_seconds": 3600
+      }
+    },
+    {
+      "source_file": "catalogue.csv",
+      "file_sha256": "7be97677de1764c35efa47c67245afe0fb506b2bc55893260de35c867f306668",
+      "line": 7,
+      "record_id": "3a27f6b43c8a7e882a1041c822408b64c701fa4b634716640b75c3d4fc96f852",
+      "raw": {
+        "source_id": "catalogue",
+        "entity": "PLAN-E",
+        "metric": "monthly_price",
+        "value": "25.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:49:00Z",
+        "retrieved_at": "2026-12-30T11:51:00Z"
+      },
+      "status": "duplicate",
+      "reason": "same-source same-observation value; counted once",
+      "normalized": {
+        "value": "25.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:49:00Z",
+        "retrieved_at": "2026-12-30T11:51:00Z",
+        "age_seconds": 660.0,
+        "max_age_seconds": 3600
+      }
+    },
+    {
+      "source_file": "partner.csv",
+      "file_sha256": "1027e0a38f0aecdff601db31257c5778fea7095d3e71e7f16bf85abd1030df26",
+      "line": 2,
+      "record_id": "d23bf2e317f3bb1ee4e0e1403952f137d8adbcb281b13f6518c515552694eb95",
+      "raw": {
+        "source_id": "partner",
+        "entity": "PLAN-A",
+        "metric": "monthly_price",
+        "value": "18.01",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:45:00Z",
+        "retrieved_at": "2026-12-30T11:50:00Z"
+      },
+      "status": "used",
+      "reason": "fresh comparable observations agree within tolerance",
+      "normalized": {
+        "value": "18.01",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T11:45:00Z",
+        "retrieved_at": "2026-12-30T11:50:00Z",
+        "age_seconds": 900.0,
+        "max_age_seconds": 7200
+      }
+    },
+    {
+      "source_file": "partner.csv",
+      "file_sha256": "1027e0a38f0aecdff601db31257c5778fea7095d3e71e7f16bf85abd1030df26",
+      "line": 3,
+      "record_id": "b61fc79cd6131600e3f049f3b765832112a4550714b4d7918b31cb75578cff76",
+      "raw": {
+        "source_id": "partner",
+        "entity": "PLAN-D",
+        "metric": "monthly_price",
+        "value": "14.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T09:00:00Z",
+        "retrieved_at": "2026-12-30T11:58:00Z"
+      },
+      "status": "stale",
+      "reason": "observation older than source threshold",
+      "normalized": {
+        "value": "14.00",
+        "unit": "USD/month",
+        "observed_at": "2026-12-30T09:00:00Z",
+        "retrieved_at": "2026-12-30T11:58:00Z",
+        "age_seconds": 10800.0,
+        "max_age_seconds": 7200
+      }
+    }
+  ],
+  "note": "Agreement confidence is a deterministic heuristic, not statistical certainty or proof of source independence. Median is a derived value, not a price quote."
+}

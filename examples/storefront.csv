@@ -1,0 +1,8 @@
+source_id,entity,metric,value,unit,observed_at,retrieved_at
+storefront,PLAN-A,monthly_price,18.00,USD/month,2026-12-30T11:50:00Z,2026-12-30T11:51:00Z
+storefront,PLAN-A,monthly_price,17.99,USD/month,2026-12-30T10:00:00Z,2026-12-30T10:01:00Z
+storefront,PLAN-B,monthly_price,34.00,USD/month,2026-12-30T11:50:00Z,2026-12-30T11:51:00Z
+storefront,PLAN-C,delivery_days,2,days,2026-12-30T11:48:00Z,2026-12-30T11:51:00Z
+storefront,PLAN-D,monthly_price,12.00,USD/month,2026-12-30T11:45:00Z,2026-12-30T11:46:00Z
+storefront,PLAN-D,monthly_price,13.00,USD/month,2026-12-30T11:45:00Z,2026-12-30T11:46:00Z
+storefront,PLAN-E,monthly_price,25.00,USD/month,2026-12-30T17:20:00+05:30,2026-12-30T17:21:00+05:30

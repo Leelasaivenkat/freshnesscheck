@@ -1,0 +1,3 @@
+source_id,entity,metric,value,unit,observed_at,retrieved_at
+partner,PLAN-A,monthly_price,18.01,USD/month,2026-12-30T11:45:00Z,2026-12-30T11:50:00Z
+partner,PLAN-D,monthly_price,14.00,USD/month,2026-12-30T09:00:00Z,2026-12-30T11:58:00Z
